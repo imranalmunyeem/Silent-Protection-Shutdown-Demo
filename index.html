@@ -77,6 +77,7 @@
   <h2>The Alarm That Never Rang</h2>
   <p>A substation protects itself by relays shouting trusted "trip now!" messages to each other. Watch an attacker learn that language, lie in wait, and silence the one message that matters — step by step, in 3D.</p>
   <div class="btns">
+    <button id="apx-open">&#129513; Meet the parts first</button>
     <button class="primary" id="startbtn">▶ Play the story</button>
     <button id="tourbtn">🎥 Take the setup tour first</button>
   </div>
@@ -1361,6 +1362,125 @@ function loop(now){const dt=Math.min((now-prev)/1000,0.05);prev=now;
 requestAnimationFrame(loop);
 L.style.display='none';
 }catch(e){L.style.display='flex';L.textContent='3D init error: '+e.message;console.error(e);}
+})();
+</script>
+<!-- ===================== MEET THE PARTS (in-page visual explainer) ===================== -->
+<style>
+#apx-menu{position:fixed;left:18px;bottom:120px;z-index:9000;background:rgba(10,16,40,.85);color:#ff2fa0;border:1px solid #ff2fa0;border-radius:20px;padding:8px 14px;font:700 13px "Segoe UI",Arial;cursor:pointer}
+#apx-menu:hover{background:#ff2fa0;color:#07122a}
+#apx-ov{position:fixed;inset:0;z-index:9500;display:none;background:radial-gradient(1200px 700px at 50% 25%,#0e1838,#05070f 75%);color:#eef2ff;font-family:"Segoe UI",Arial;flex-direction:column}
+#apx-ov.on{display:flex}
+#apx-ov .apx-top{display:flex;align-items:center;justify-content:space-between;padding:16px 26px 6px}
+#apx-ov h2{margin:0;font-size:24px;color:#ff2fa0}
+#apx-ov .apx-x{background:#16203f;color:#eef2ff;border:1px solid #2b3d61;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer}
+#apx-ov .apx-x:hover{border-color:#ff2fa0}
+#apx-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 20px}
+#apx-stage svg{width:min(1000px,94vw);height:auto;max-height:60vh}
+.apx-slide{display:none;width:100%;max-width:1040px;text-align:center}
+.apx-slide.on{display:block}
+.apx-cap{margin:10px auto 0;max-width:900px;font-size:17px;line-height:1.45;color:#eef2ff}
+.apx-cap b{color:#ffd1e6}
+.apx-tag{display:inline-block;margin-bottom:8px;font:700 13px "Segoe UI";letter-spacing:1px;color:#ff2fa0}
+#apx-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px 22px}
+#apx-bar button{background:#16203f;color:#eef2ff;border:1px solid #2b3d61;border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer}
+#apx-bar button:hover{border-color:#ff2fa0}
+#apx-bar .primary{background:#ff2fa0;color:#07122a;border-color:#ff2fa0;font-weight:700}
+#apx-bar .attack{background:#ff4d5e;color:#fff;border-color:#ff4d5e;font-weight:700}
+#apx-dots{display:flex;gap:7px}#apx-dots i{width:9px;height:9px;border-radius:50%;background:#33406a;display:inline-block;cursor:pointer}#apx-dots i.on{background:#ff2fa0}
+</style>
+<button id="apx-menu">&#129513; Meet the parts</button>
+<div id="apx-ov">
+  <div class="apx-top"><h2>&#129513; Silent Protection Shutdown — Meet the Parts</h2><button class="apx-x" id="apx-close">&#10005; Close</button></div>
+  <div id="apx-stage">
+    <!-- 1 -->
+    <div class="apx-slide on"><span class="apx-tag">① THE SUBSTATION &amp; THE LINE</span>
+      <svg viewBox="0 0 1000 380">
+        <line x1="90" y1="140" x2="910" y2="140" stroke="#35c4ff" stroke-width="5"/>
+        <circle r="6" cy="140" fill="#9fe6ff"><animate attributeName="cx" from="150" to="880" dur="2.6s" repeatCount="indefinite"/></circle>
+        <g transform="translate(150,170)"><rect width="110" height="90" rx="8" fill="#14203c" stroke="#2fd27f" stroke-width="2"/><text x="55" y="52" font-size="34" text-anchor="middle">&#128065;&#65039;</text><text x="55" y="118" fill="#9fb0d8" font-size="14" text-anchor="middle">Protection relay</text></g>
+        <g transform="translate(520,170)"><rect width="110" height="90" rx="8" fill="#14203c" stroke="#ff2fa0" stroke-width="2"/><text x="55" y="52" font-size="30" text-anchor="middle">&#128268;</text><text x="55" y="118" fill="#9fb0d8" font-size="14" text-anchor="middle">Breaker (the switch)</text></g>
+        <g transform="translate(860,170)"><rect width="56" height="56" rx="6" fill="#2a3566"/><polygon points="0,170 28,-14 56,170" fill="#3a4680"/><rect x="18" y="26" width="18" height="20" fill="#ffcf7a"/><text x="28" y="118" fill="#9fb0d8" font-size="14" text-anchor="middle">Town</text></g>
+      </svg>
+      <div class="apx-cap">Inside a substation, a <b>protection relay</b> is like a <b>smoke alarm for the power line</b> — it watches the electricity and, the instant something goes wrong, it tells the <b>breaker</b> (the big switch) to open and cut the power before anything is damaged.</div>
+    </div>
+    <!-- 2 -->
+    <div class="apx-slide"><span class="apx-tag">② THE SAFETY MESSAGES (GOOSE)</span>
+      <svg viewBox="0 0 1000 380">
+        <rect x="120" y="300" width="760" height="10" rx="5" fill="#ff2fa0" opacity="0.85"/>
+        <text x="500" y="340" fill="#9fb0d8" font-size="14" text-anchor="middle">station bus (no password, no lock)</text>
+        <g transform="translate(150,150)"><rect width="120" height="80" rx="8" fill="#14203c" stroke="#2fd27f" stroke-width="2"/><text x="60" y="48" font-size="26" text-anchor="middle">&#128065;&#65039;</text><text x="60" y="104" fill="#9fb0d8" font-size="13" text-anchor="middle">relay</text></g>
+        <g transform="translate(730,150)"><rect width="120" height="80" rx="8" fill="#14203c" stroke="#ff2fa0" stroke-width="2"/><text x="60" y="48" font-size="24" text-anchor="middle">&#128268;</text><text x="60" y="104" fill="#9fb0d8" font-size="13" text-anchor="middle">breaker</text></g>
+        <g><rect width="120" height="34" rx="8" fill="#2fd27f"/><text x="60" y="23" fill="#07122a" font-size="14" font-weight="700" text-anchor="middle">all healthy</text><animateMotion dur="3s" repeatCount="indefinite" path="M290,190 L720,190"/></g>
+        <text x="500" y="140" fill="#ffd1e6" font-size="16" text-anchor="middle" font-weight="700">relays shout trusted messages to each other, many times a second</text>
+      </svg>
+      <div class="apx-cap">Relays don't work alone — they <b>shout short, trusted messages</b> to each other across the <b>station bus</b> (the local network), using a standard called <b>GOOSE</b>: things like <b>"fault — trip now!"</b> or <b>"all healthy."</b> There's <b>no password</b> — a relay believes a message simply because it arrived.</div>
+    </div>
+    <!-- 3 -->
+    <div class="apx-slide"><span class="apx-tag">③ THE "IS THIS REAL?" STAMP</span>
+      <svg viewBox="0 0 1000 380">
+        <g transform="translate(360,110)"><rect width="280" height="150" rx="12" fill="#14203c" stroke="#ff2fa0" stroke-width="2"/><text x="140" y="46" fill="#eef2ff" font-size="18" text-anchor="middle" font-weight="700">safety message</text>
+          <text x="140" y="104" font-size="30" text-anchor="middle"><tspan><animate attributeName="fill" values="#2fd27f;#2fd27f;#8a93a6;#8a93a6" keyTimes="0;0.5;0.5;1" dur="3s" repeatCount="indefinite"/>&#9745;</tspan></text>
+          <text x="140" y="136" font-size="15" text-anchor="middle"><tspan fill="#9fb0d8">quality stamp: </tspan><tspan font-weight="700"><animate attributeName="fill" values="#2fd27f;#2fd27f;#8a93a6;#8a93a6" keyTimes="0;0.5;0.5;1" dur="3s" repeatCount="indefinite"/>valid / not&#8209;valid</tspan></text>
+        </g>
+        <text x="500" y="310" fill="#ffd1e6" font-size="16" text-anchor="middle">relays are built to <tspan font-weight="700">ignore anything stamped "not valid"</tspan></text>
+      </svg>
+      <div class="apx-cap">Every message carries a tiny <b>"valid / not-valid" stamp</b>. It's a safety feature: a relay will <b>ignore any data marked "not valid"</b> so a broken sensor can't trigger a false trip by accident. <b>That one stamp is the door this attack walks through.</b></div>
+    </div>
+    <!-- 4 -->
+    <div class="apx-slide"><span class="apx-tag">④ HOW IT NORMALLY WORKS</span>
+      <svg viewBox="0 0 1000 380">
+        <line x1="90" y1="150" x2="910" y2="150" stroke="#35c4ff" stroke-width="5"/>
+        <circle cx="250" cy="150" r="12" fill="#ff4d5e"><animate attributeName="opacity" values="0.3;1;0.3" dur="1s" repeatCount="indefinite"/></circle><text x="250" y="120" fill="#ff4d5e" font-size="15" text-anchor="middle" font-weight="700">fault</text>
+        <g transform="translate(360,180)"><rect width="100" height="70" rx="8" fill="#14203c" stroke="#2fd27f" stroke-width="2"/><text x="50" y="44" font-size="24" text-anchor="middle">&#128065;&#65039;</text></g>
+        <g><rect width="120" height="30" rx="8" fill="#ff4d5e"/><text x="60" y="21" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">TRIP NOW!</text><animateMotion dur="2.2s" repeatCount="indefinite" path="M470,205 L690,205"/></g>
+        <g transform="translate(700,180)"><rect width="110" height="70" rx="8" fill="#14203c" stroke="#2fd27f" stroke-width="2"/><text x="40" y="44" font-size="22">&#128268;</text><rect x="74" y="26" width="9" height="20" fill="#2fd27f"><animate attributeName="x" values="74;74;96;96" keyTimes="0;0.5;0.6;1" dur="2.2s" repeatCount="indefinite"/></rect></g>
+        <text x="500" y="320" fill="#2fd27f" font-size="17" text-anchor="middle" font-weight="700">fault &#8594; "TRIP NOW!" &#8594; breaker opens &#8594; safe &#10003;</text>
+      </svg>
+      <div class="apx-cap">Normally: a <b>real fault</b> appears, the relay shouts <b>"TRIP NOW!"</b> across the bus, the <b>breaker opens</b> and cuts the current — the fault is cleared and everyone is safe. This all happens in a fraction of a second.</div>
+    </div>
+    <!-- 5 -->
+    <div class="apx-slide"><span class="apx-tag">⑤ THE WEAK SPOT</span>
+      <svg viewBox="0 0 1000 380">
+        <rect x="120" y="190" width="760" height="10" rx="5" fill="#ff2fa0" opacity="0.85"/>
+        <text x="500" y="150" font-size="44" text-anchor="middle">&#128275;</text>
+        <text x="500" y="250" fill="#ffd1e6" font-size="18" text-anchor="middle" font-weight="700">the station bus has no lock</text>
+        <text x="500" y="282" fill="#9fb0d8" font-size="15" text-anchor="middle">a message is trusted simply because it arrived &#8212; like any voice in a staff-only room</text>
+      </svg>
+      <div class="apx-cap">Here's the catch: the station bus is <b>trusted by design</b> — <b>no password, no lock</b>. The security add-on that would lock these messages (IEC 62351) exists but is <b>rarely switched on</b>. So whatever reaches the bus is believed.</div>
+    </div>
+    <!-- 6 -->
+    <div class="apx-slide"><span class="apx-tag">⑥ NOW THE ATTACK</span>
+      <svg viewBox="0 0 1000 380">
+        <line x1="90" y1="150" x2="910" y2="150" stroke="#ff2fa0" stroke-width="5" opacity="0.85"/>
+        <text x="250" y="130" font-size="34" text-anchor="middle">&#128128;</text><text x="250" y="200" fill="#ff4d5e" font-size="13" text-anchor="middle" font-weight="700">attacker on the bus</text>
+        <g><rect width="130" height="30" rx="8" fill="#8a93a6"/><text x="65" y="21" fill="#07122a" font-size="12.5" font-weight="700" text-anchor="middle">&#10005; not valid</text><animateMotion dur="2.6s" repeatCount="indefinite" path="M330,150 L700,150"/></g>
+        <g transform="translate(700,120)"><rect width="110" height="70" rx="8" fill="#14203c" stroke="#ff2fa0" stroke-width="2"/><text x="40" y="44" font-size="22">&#128268;</text><rect x="74" y="26" width="9" height="20" fill="#ff2fa0"/><rect x="88" y="26" width="9" height="20" fill="#ff2fa0"/><text x="55" y="92" fill="#ff2fa0" font-size="12" text-anchor="middle" font-weight="700">stays CLOSED</text></g>
+        <text x="500" y="320" fill="#ffd1e6" font-size="16" text-anchor="middle">it tags the real "trip now!" as <tspan font-weight="700">"not valid"</tspan> &#8212; so the breaker ignores a real fault</text>
+      </svg>
+      <div class="apx-cap">That's the cast. The attack: an intruder copies the relays' trusted messages, lies in wait, and when a genuine fault fires, it stamps the real <b>"trip now!"</b> message <b>"not valid."</b> The breaker ignores it — <b>a real fault runs on, with no alarm.</b> Ready to watch it?</div>
+    </div>
+  </div>
+  <div id="apx-bar">
+    <button id="apx-prev">&#9664; Prev</button>
+    <div id="apx-dots"></div>
+    <button class="primary" id="apx-next">Next &#9654;</button>
+    <button class="attack" id="apx-toattack">&#9654; Go to the attack</button>
+  </div>
+</div>
+<script>
+(function(){
+  var ov=document.getElementById('apx-ov'),slides=[].slice.call(ov.querySelectorAll('.apx-slide')),dots=document.getElementById('apx-dots'),i=0;
+  slides.forEach(function(_,k){var d=document.createElement('i');d.onclick=function(){go(k);};dots.appendChild(d);});
+  function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i);});[].slice.call(dots.children).forEach(function(d,k){d.classList.toggle('on',k===i);});document.getElementById('apx-next').textContent=(i===slides.length-1)?'Start over':'Next ▶';}
+  function open(){ov.classList.add('on');go(0);}
+  function close(){ov.classList.remove('on');}
+  var ob=document.getElementById('apx-open');if(ob)ob.addEventListener('click',open);
+  document.getElementById('apx-menu').addEventListener('click',open);
+  document.getElementById('apx-close').addEventListener('click',close);
+  document.getElementById('apx-toattack').addEventListener('click',close);
+  document.getElementById('apx-prev').addEventListener('click',function(){go(i-1);});
+  document.getElementById('apx-next').addEventListener('click',function(){go(i>=slides.length-1?0:i+1);});
+  go(0);
 })();
 </script>
 </body>
